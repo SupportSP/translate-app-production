@@ -1,0 +1,33 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "ab059bc0d3fe3bd72c4d80a1d46b1b06"
+application_url = "https://translate-app-production.the-meridian.app"
+embedded = true
+name = "Translate app production"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_translations,write_translations,read_locales"
+optional_scopes = [ ]
+use_legacy_install_flow = false
+
+[webhooks]
+api_version = "2026-07"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = [ "app/uninstalled" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/scopes_update"
+  topics = [ "app/scopes_update" ]
+
+[auth]
+redirect_urls = [
+  "https://translate-app-production.the-meridian.app/auth/callback",
+  "https://translate-app-production.the-meridian.app/auth/shopify/callback",
+  "https://translate-app-production.the-meridian.app/api/auth/callback"
+]
+
+[build]
+automatically_update_urls_on_dev = true
