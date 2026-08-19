@@ -8,11 +8,32 @@ import { authenticate } from "../shopify.server";
 import { meridian } from "../meridian.server";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  const { session } = await authenticate.admin(request);
+  const { session, admin } = await authenticate.admin(request);
+
+  // The shop's display name rides the identify call so Meridian's CRM (and
+  // email variables like {{store_name}}) have it immediately, instead of
+  // waiting for the hourly Partner-event sync. Best-effort: a failed lookup
+  // just omits the name and identify runs without it.
+  let shopName: string | undefined;
+  try {
+    const response = await admin.graphql(`#graphql
+      query shopName {
+        shop {
+          name
+        }
+      }`);
+    const body = await response.json();
+    shopName = body?.data?.shop?.name ?? undefined;
+  } catch {
+    // Meridian's server-side enrichment still covers email/country/language.
+  }
 
   // null when Meridian is unconfigured — the app then renders without
   // billing/entitlement features instead of failing.
-  const shopToken = await meridian.mintShopToken({ shop: session.shop });
+  const shopToken = await meridian.mintShopToken({
+    shop: session.shop,
+    ...(shopName ? { name: shopName } : {}),
+  });
 
   // eslint-disable-next-line no-undef
   return { apiKey: process.env.SHOPIFY_API_KEY || "", shopToken };
