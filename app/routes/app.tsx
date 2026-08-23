@@ -35,12 +35,21 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     ...(shopName ? { name: shopName } : {}),
   });
 
-  // eslint-disable-next-line no-undef
-  return { apiKey: process.env.SHOPIFY_API_KEY || "", shopToken };
+  return {
+    // eslint-disable-next-line no-undef
+    apiKey: process.env.SHOPIFY_API_KEY || "",
+    shopToken,
+    // The browser-side SDK defaults to the production API. On any other
+    // environment the shop token was minted against this base URL, so the
+    // provider must call the same one — otherwise plans/entitlements fail
+    // with "Invalid shop token".
+    // eslint-disable-next-line no-undef
+    meridianBaseUrl: process.env.MERIDIAN_API_URL || null,
+  };
 };
 
 export default function App() {
-  const { apiKey, shopToken } = useLoaderData<typeof loader>();
+  const { apiKey, shopToken, meridianBaseUrl } = useLoaderData<typeof loader>();
 
   return (
     <AppProvider embedded apiKey={apiKey}>
@@ -51,7 +60,7 @@ export default function App() {
         <s-link href="/app/custom-fields">Custom fields</s-link>
       </s-app-nav>
       {shopToken ? (
-        <MeridianProvider shopToken={shopToken}>
+        <MeridianProvider shopToken={shopToken} {...(meridianBaseUrl ? { baseUrl: meridianBaseUrl } : {})}>
           <Outlet />
         </MeridianProvider>
       ) : (
