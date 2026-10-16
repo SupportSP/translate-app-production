@@ -1,7 +1,7 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 client_id = "d99e4a1f81a7a1f75eb7f01bd79e8ea5"
-application_url = "https://kundera.dev.the-meridian.app"
+application_url = "https://translate-app-production-1.the-meridian.app"
 embedded = true
 name = "Translate app production"
 
@@ -24,9 +24,9 @@ api_version = "2026-07"
 
 [auth]
 redirect_urls = [
-  "https://kundera.dev.the-meridian.app/auth/callback",
-  "https://kundera.dev.the-meridian.app/auth/shopify/callback",
-  "https://kundera.dev.the-meridian.app/api/auth/callback",
+  "https://translate-app-production-1.the-meridian.app/auth/callback",
+  "https://translate-app-production-1.the-meridian.app/auth/shopify/callback",
+  "https://translate-app-production-1.the-meridian.app/api/auth/callback",
 ]
 
 [build]

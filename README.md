@@ -121,7 +121,7 @@ pnpm run build
 ## Hosting on Meridian
 
 This app is hosted by [Meridian](https://the-meridian.ai) at
-**https://translate-app-production.the-meridian.app** (Cloud Run, MySQL on Cloud SQL through a proxy
+**https://translate-app-production-1.the-meridian.app** (Cloud Run, MySQL on Cloud SQL through a proxy
 sidecar), and uses [`@the-meridian/sdk`](https://www.npmjs.com/package/@the-meridian/sdk) for
 entitlements and billing.
 
@@ -150,13 +150,15 @@ Two details that are easy to get wrong:
 See [`.env.example`](./.env.example). In short:
 
 - **Injected by Meridian hosting** (do not set these in the dashboard): `MERIDIAN_APP_ID`,
-  `MERIDIAN_API_URL`, `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET`, `DATABASE_URL`, `NODE_ENV`.
-- **Added by you** as hosting env vars/secrets: `MERIDIAN_API_KEY` (from App Settings → Meridian
-  SDK), `MERIDIAN_WEBHOOK_SECRET` (from the Pub/Sub webhooks page), `SHOPIFY_APP_URL`, and `SCOPES`
-  (identical to `[access_scopes]` in `shopify.app.toml`).
+  `MERIDIAN_API_URL`, `MERIDIAN_API_KEY` (a hosting key Meridian creates for the app),
+  `MERIDIAN_WEBHOOK_SECRET`, `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET`, `DATABASE_URL`, `NODE_ENV`.
+  A value you set for any of them overrides the managed one, so never copy them from another
+  environment or platform.
+- **Added by you** as hosting variables, on Production: `SHOPIFY_APP_URL` and `SCOPES` (identical
+  to `[access_scopes]` in `shopify.app.toml`).
 
-`shopify.app.toml` sets `include_config_on_deploy = true`, so the next `shopify app deploy` pushes
-the URLs, scopes and webhook subscriptions in this repo to the live Shopify app config.
+`shopify app deploy` pushes the URLs, scopes and webhook subscriptions in `shopify.app.toml` to the
+live Shopify app config.
 
 ## Gotchas / Troubleshooting
 
